@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://himchistka-plush.com.ua/sitemap.xml

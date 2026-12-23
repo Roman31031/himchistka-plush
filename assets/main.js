@@ -18,7 +18,7 @@
     bar.classList.add('on');
   }
 
-  /* ---- Форма заявки → FormSubmit (лист на пошту власника) ---- */
+  /* ---- Форма заявки → Web3Forms (лист на пошту власника) ---- */
   var forms = document.querySelectorAll('form[data-ajax]');
   Array.prototype.forEach.call(forms, function (form) {
     form.addEventListener('submit', function (ev) {
@@ -28,7 +28,8 @@
       var msg = form.querySelector('.form-msg');
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
-      if (data._honey) return; // бот
+      if (data.botcheck) return;
+      delete data.botcheck; delete data.redirect; // бот
       data['Сторінка'] = location.href;
       var label = btn.textContent;
       btn.disabled = true;
